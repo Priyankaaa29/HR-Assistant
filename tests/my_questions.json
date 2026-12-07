@@ -138,5 +138,15 @@
     "question": "Can I get a free annual health check-up if I am under 40?",
     "section": "11.5",
     "key_fact": "Younger employees can book the annual health check-up at a discounted price."
+  },
+  {
+    "question": "Does the company provide free office parking?",
+    "section": null,
+    "key_fact": "Not covered; ask HR."
+  },
+  {
+    "question": "Can I get reimbursement for a home electricity bill?",
+    "section": null,
+    "key_fact": "Not covered; ask HR."
   }
 ]

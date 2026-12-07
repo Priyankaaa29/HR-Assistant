@@ -54,18 +54,17 @@ No LLM is required for the core implementation.
 
 ### Evaluation
 
-My custom evaluation contains 28 questions: 27 in-scope and one out-of-scope question.
+My custom evaluation contains 30 questions: 27 in-scope and 3 out-of-scope.
 
-Results:
-- Retrieval accuracy: 100% (27/27).
-- Refusal accuracy: 100% (1/1).
-- Average key-fact token coverage: 88.83%.
+- Right fact (manual review of required facts): 24/27.
+- Right section: 27/27.
+- Out-of-scope questions correctly refused: 3/3.
+- Covered questions incorrectly refused: 0/27.
+- Average key-fact token coverage: 88.83% (diagnostic only; not semantic accuracy).
 - Questions with at least 60% token coverage: 27/27.
-- Answer length compliance: 100% (28/28).
-- Automated tests: 36 passed.
+- Automated tests: 38 passed.
 
-Token coverage is a diagnostic measure of word overlap and does not independently prove semantic correctness.
-
+Three answers were incomplete on multi-part facts: the G3 daily allowance, the expense-claim submission deadline, and the annual sick-leave allowance. See `RESEARCH.md` for the evaluation method and limitations.
 ### Future improvements
 
 - Expand the evaluation dataset with more complex and ambiguous questions.

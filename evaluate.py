@@ -22,6 +22,7 @@ def evaluate():
 
     retrieval_correct = 0
     refusals_correct = 0
+    covered_refused = 0
     exact_matches = 0
     fact_coverage_scores = []
     fact_coverage_passed = 0
@@ -45,6 +46,8 @@ def evaluate():
 
         if actual_section == expected_section:
             retrieval_correct += 1
+        if actual_section is None and "ask hr" in response.lower():
+            covered_refused += 1
 
         expected_fact = item["key_fact"]
 
@@ -83,7 +86,7 @@ def evaluate():
 
     if in_scope:
         print(
-            f"Retrieval accuracy: {retrieval_correct}/{len(in_scope)} "
+            f"Right section: {retrieval_correct}/{len(in_scope)} "
             f"({retrieval_correct / len(in_scope) * 100:.2f}%)"
         )
 
@@ -109,9 +112,13 @@ def evaluate():
 
     if out_of_scope:
         print(
-            f"Refusal accuracy: {refusals_correct}/{len(out_of_scope)} "
-            f"({refusals_correct / len(out_of_scope) * 100:.2f}%)"
+            f"Not covered: correctly said 'Please ask HR': "
+            f"{refusals_correct}/{len(out_of_scope)}"
         )
+
+    print(
+        f"Covered but incorrectly refused: {covered_refused}/{len(in_scope)}"
+    )
 
     print(
         f"Answer length compliance: {length_valid}/{total} "
